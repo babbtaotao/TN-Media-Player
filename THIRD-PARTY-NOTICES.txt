@@ -1,0 +1,80 @@
+TN MEDIA PLAYER — THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+===================================================================
+
+This software incorporates components from the third-party open-source projects
+listed below. The original copyright notices and licenses are provided for
+informational and legal compliance purposes.
+
+-------------------------------------------------------------------
+1. NAudio (v2.2.1)
+   Includes: NAudio, NAudio.Asio, NAudio.Core, NAudio.Midi,
+             NAudio.Wasapi, NAudio.WinForms, NAudio.WinMM
+   Project URL: https://github.com/naudio/NAudio
+   License: MIT License
+-------------------------------------------------------------------
+
+Copyright 2020 Mark Heath
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------
+2. .NET 10 / Windows Presentation Foundation (WPF) / .NET Runtime
+   Includes: Microsoft.NETCore.App, Microsoft.WindowsDesktop.App.WPF,
+             Microsoft.Win32.Registry
+   Project URL: https://github.com/dotnet/runtime
+                https://github.com/dotnet/wpf
+   License: MIT License
+-------------------------------------------------------------------
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------
+3. Platform APIs & Bundled Assets
+-------------------------------------------------------------------
+
+- Windows Media / Desktop APIs (MediaElement, DirectShow / Media Foundation,
+  Win32 user32.dll) are provided dynamically by the Microsoft Windows operating
+  system on the user's machine.
+- Bundled project-owned artwork & animations (created by the author and
+  distributed under the project's MIT License, except Resources/promptpay_qr.png
+  which is the author's donation QR code):
+  * app_icon.ico / app_icon.png
+  * animation/Happy Tabby Kitten Jumping Animation.gif (author-created asset)
+  * animation/Glowing Sky Lantern Flight Animation.gif (author-created asset)
+  * Resources/promptpay_qr.png (author donation QR code)

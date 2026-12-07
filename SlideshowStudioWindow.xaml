@@ -1,0 +1,188 @@
+<Window x:Class="TNMediaPlayer.SlideshowStudioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:TNMediaPlayer.Controls"
+        Title="TN Media Player - Slideshow Studio"
+        Width="1320" Height="740" MinWidth="760" MinHeight="500"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Foreground="{DynamicResource Brush.TextPrimary}"
+        Icon="app_icon.png" AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver" KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <ItemsPanelTemplate x:Key="DetailItemsPanel">
+            <VirtualizingStackPanel IsItemsHost="True" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="ThumbItemsPanel">
+            <controls:VirtualizingWrapPanel IsItemsHost="True" ItemWidth="160" ItemHeight="142" />
+        </ItemsPanelTemplate>
+
+        <DataTemplate x:Key="DetailItemTemplate">
+            <Border Padding="8,5" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" ToolTip="{Binding FullPath}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="52" />
+                        <ColumnDefinition Width="58" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="1.1*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding Index}" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                    <Border Grid.Column="1" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1" CornerRadius="4" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Extension}" FontSize="9.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.Accent}" />
+                    </Border>
+                    <TextBlock Grid.Column="2" Text="{Binding FileName}" FontSize="11.5" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="6,0,10,0"
+                               Foreground="{DynamicResource Brush.TextPrimary}" />
+                    <TextBlock Grid.Column="3" Text="{Binding FolderPath}" FontSize="10.5"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ThumbItemTemplate">
+            <Border Width="150" Height="132" Margin="5" Padding="5"
+                    Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}"
+                    BorderThickness="1" CornerRadius="6" ToolTip="{Binding FullPath}"
+                    Loaded="ThumbItem_Loaded" Unloaded="ThumbItem_Unloaded" DataContextChanged="ThumbItem_DataContextChanged">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="96" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Background="{DynamicResource Brush.Background}" CornerRadius="4" ClipToBounds="True">
+                        <Grid>
+                            <TextBlock Text="🖼" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Opacity="0.28" Foreground="{DynamicResource Brush.TextSecondary}" />
+                            <Image Source="{Binding Thumbnail}" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="LowQuality" />
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="1" Text="{Binding FileName}" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding FullPath}" FontSize="9.5" VerticalAlignment="Center" Margin="1,3,1,0"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" ResizeBorderThickness="6" GlassFrameThickness="0" />
+    </WindowChrome.WindowChrome>
+    <Border Background="{DynamicResource Brush.Background}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="9">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="38"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="34"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" CornerRadius="8,8,0,0">
+                <Grid>
+                    <TextBlock Text="Slideshow Studio · จัดการอัลบั้มภาพ" Margin="14,0" VerticalAlignment="Center" FontWeight="Bold" FontSize="12"/>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Content="─" Click="Minimize_Click" Style="{StaticResource TitleBarButton}" ToolTip="Minimize"/>
+                        <Button Content="▢" Click="Maximize_Click" Style="{StaticResource TitleBarButton}" ToolTip="Maximize / Restore"/>
+                        <Button Content="✕" Click="Close_Click" Style="{StaticResource TitleBarCloseButton}" ToolTip="Close"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Padding="10,8" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1">
+                <WrapPanel>
+                    <Button x:Name="BtnStartStop" Content="▶ Start Slideshow" Click="StartStop_Click" Style="{StaticResource AccentButton}" Padding="12,5" Margin="0,2,6,2"/>
+                    <Button x:Name="BtnPauseResume" Content="Pause" Click="PauseResume_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,6,2" ToolTip="Pause / resume slideshow (Shift+Space)"/>
+                    <Button Content="Set Wallpaper" Click="SetWallpaper_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,6,2" ToolTip="Set current image as Windows wallpaper (Ctrl+Shift+W)"/>
+                    <Button x:Name="BtnShuffle" Content="Shuffle: OFF" Click="Shuffle_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,6,2"/>
+                    <Button x:Name="BtnMix" Content="Mix Albums: OFF" Click="Mix_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,12,2"/>
+                    <TextBlock Text="Interval:" VerticalAlignment="Center" Margin="0,2,0,2" Foreground="{DynamicResource Brush.TextSecondary}"/>
+                    <Button Content="−" Click="IntervalMinus_Click" Style="{StaticResource CuteIconButton}" Padding="8,4" Margin="6,2,3,2"/>
+                    <TextBlock x:Name="TxtInterval" Text="5 s" MinWidth="42" TextAlignment="Center" VerticalAlignment="Center" Margin="0,2,0,2" FontWeight="Bold" Foreground="{DynamicResource Brush.Accent}"/>
+                    <Button Content="+" Click="IntervalPlus_Click" Style="{StaticResource CuteIconButton}" Padding="8,4" Margin="3,2,12,2"/>
+                    <Button Content="Add Images" Click="AddImages_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,5,2"/>
+                    <Button Content="Add Folder" Click="AddFolder_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,5,2"/>
+                    <Button x:Name="BtnRefreshImages" Content="↻ Refresh" Click="RefreshImages_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,5,2" ToolTip="ค้นหาไฟล์รูปใหม่ในโฟลเดอร์ของภาพที่มีและโฟลเดอร์ที่เชื่อมไว้โดยไม่ซ้ำเดิม / Scan image folders &amp; linked folders for new photos"/>
+                    <Button Content="Save Slideshow" Click="SaveLibrary_Click" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,2,8,2" ToolTip="Save all albums, images and linked folders"/>
+                    <Button Content="Import JSON" Click="Import_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,5,2"/>
+                    <Button Content="Export JSON" Click="Export_Click" Style="{StaticResource SurfaceButton}" Padding="10,5" Margin="0,2,0,2"/>
+                </WrapPanel>
+            </Border>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="4"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,1,0">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="10,9">
+                            <TextBlock Text="Albums" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <Button Content="+ New Album" Click="NewAlbum_Click" Style="{StaticResource AccentButton}" Padding="8,4" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <ListBox x:Name="LstAlbums" Grid.Row="1" Margin="6,0" SelectionChanged="Albums_SelectionChanged"
+                                 PreviewMouseRightButtonDown="Albums_PreviewMouseRightButtonDown" Background="Transparent" BorderThickness="0">
+                            <ListBox.ItemTemplate><DataTemplate><Grid Margin="4,5"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Grid.Column="1" Text="{Binding Images.Count}" Foreground="{DynamicResource Brush.Accent}" Margin="8,0,0,0"/></Grid></DataTemplate></ListBox.ItemTemplate>
+                            <ListBox.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Rename Album / เปลี่ยนชื่อ Album" Click="RenameAlbum_Click" />
+                                    <Separator />
+                                    <MenuItem Header="Delete Album / ลบ Album" Click="DeleteAlbum_Click" Foreground="#FF6B6B" />
+                                </ContextMenu>
+                            </ListBox.ContextMenu>
+                        </ListBox>
+                        <Button Grid.Row="2" Content="Delete Album" Click="DeleteAlbum_Click" Style="{StaticResource SurfaceButton}" Padding="8,5" Margin="8"/>
+                    </Grid>
+                </Border>
+                <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource Brush.Border}"/>
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="12,9">
+                        <TextBlock x:Name="TxtAlbumTitle" Text="Album" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="BtnViewDetail" Content="☰ Detail" Click="ViewDetail_Click" Style="{StaticResource AccentButton}"
+                                    Padding="9,4" Margin="0,0,4,0" ToolTip="แสดงชื่อไฟล์แบบ Detail (โหลดเร็วแม้รูปเยอะ)"/>
+                            <Button x:Name="BtnViewThumb" Content="⊞ Thumb" Click="ViewThumb_Click" Style="{StaticResource SurfaceButton}"
+                                    Padding="9,4" Margin="0,0,10,0" ToolTip="แสดงภาพตัวอย่าง Thumbnail (ใช้ระบบ Virtualized + Cache)"/>
+                            <Button Content="Remove Selected" Click="RemoveSelected_Click" Style="{StaticResource SurfaceButton}" Padding="9,4" Margin="0,0,5,0"/>
+                            <Button Content="Clear Album" Click="Clear_Click" Style="{StaticResource SurfaceButton}" Padding="9,4"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border x:Name="DetailHeaderRow" Grid.Row="1" Margin="10,0,10,2" Padding="10,5"
+                            Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1" CornerRadius="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="52" />
+                                <ColumnDefinition Width="58" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="1.1*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="#" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Brush.TextSecondary}" />
+                            <TextBlock Grid.Column="1" Text="Type" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Brush.TextSecondary}" />
+                            <TextBlock Grid.Column="2" Text="File Name / ชื่อไฟล์" FontSize="10.5" FontWeight="Bold" Margin="6,0,10,0" Foreground="{DynamicResource Brush.TextSecondary}" />
+                            <TextBlock Grid.Column="3" Text="Folder / โฟลเดอร์" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource Brush.TextSecondary}" />
+                        </Grid>
+                    </Border>
+                    <ListBox x:Name="LstImages" Grid.Row="2" Margin="10,0,10,10" SelectionMode="Extended"
+                             Background="Transparent" BorderThickness="0"
+                             HorizontalContentAlignment="Stretch"
+                             MouseDoubleClick="LstImages_MouseDoubleClick"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.CanContentScroll="True"
+                             VirtualizingPanel.IsVirtualizing="True"
+                             VirtualizingPanel.VirtualizationMode="Standard"
+                             ItemsPanel="{StaticResource DetailItemsPanel}"
+                             ItemTemplate="{StaticResource DetailItemTemplate}"/>
+                </Grid>
+            </Grid>
+            <Border Grid.Row="3" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" CornerRadius="0,0,8,8">
+                <Grid Margin="12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" FontSize="9.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Brush.TextSecondary}"/>
+                    <TextBlock x:Name="TxtCacheStatus" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="9.5" Foreground="{DynamicResource Brush.TextSecondary}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

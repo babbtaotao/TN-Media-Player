@@ -1,0 +1,79 @@
+<Window x:Class="TNMediaPlayer.SpriteBrowserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Animation Browser / เลือก GIF-PNG" Width="820" Height="570"
+        MinWidth="650" MinHeight="440" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Brush.Background}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="TxtFolder" IsReadOnly="True" VerticalContentAlignment="Center"
+                     Padding="8,6" Foreground="{DynamicResource Brush.TextPrimary}"
+                     Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" />
+            <Button Grid.Column="1" Content="เลือกโฟลเดอร์… / Browse Folder…" Click="BrowseFolder_Click"
+                    Style="{StaticResource CuteIconButton}" Padding="12,7" Margin="8,0,0,0" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" MinWidth="210" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8">
+                <ListBox x:Name="LstFiles" SelectionChanged="Files_SelectionChanged"
+                         Background="{DynamicResource Brush.Surface}" BorderThickness="0"
+                         Foreground="{DynamicResource Brush.TextPrimary}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5,4">
+                                <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Kind}" FontSize="10" Foreground="{DynamicResource Brush.TextSecondary}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" />
+
+            <Border Grid.Column="2" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
+                    CornerRadius="8" Padding="14" Background="#181A20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Image x:Name="PreviewImage" Stretch="Uniform" SnapsToDevicePixels="True" />
+                        <TextBlock x:Name="TxtEmpty" Text="คลิก GIF หรือ PNG ทางซ้ายเพื่อดู Preview ก่อนเลือก\nSelect a file to preview it here"
+                                   TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource Brush.TextSecondary}" />
+                    </Grid>
+                    <TextBlock x:Name="TxtDetails" Grid.Row="1" Margin="0,10,0,0" TextAlignment="Center"
+                               Foreground="{DynamicResource Brush.TextSecondary}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock x:Name="TxtCount" VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextSecondary}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="ยกเลิก / Cancel" Click="Cancel_Click" Style="{StaticResource CuteIconButton}"
+                        Padding="13,7" Margin="0,0,8,0" />
+                <Button x:Name="BtnUse" Content="ใช้ภาพนี้ / Use this" Click="Use_Click"
+                        Style="{StaticResource CuteIconButton}" Padding="15,7" IsEnabled="False" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

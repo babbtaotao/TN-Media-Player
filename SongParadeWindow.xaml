@@ -1,0 +1,8 @@
+<Window x:Class="TNMediaPlayer.SongParadeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True"
+        ResizeMode="NoResize" Focusable="False">
+    <Canvas x:Name="ParadeCanvas" IsHitTestVisible="False" ClipToBounds="False" />
+</Window>
